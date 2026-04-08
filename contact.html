@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Karim Opticals</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper Carousel for Mobile -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* --- PREMIUM COLOR PALETTE --- */
+        :root {
+            --primary: #0f4c5c;
+            /* Deep Teal - Trust & Professional */
+            --secondary: #1b262c;
+            /* Dark Charcoal */
+            --accent: #d4af37;
+            /* Champagne Gold - Luxury */
+            --light: #f8f9fa;
+            /* Off White */
+            --white: #ffffff;
+            --text-gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            background-color: var(--light);
+            /* background light for page */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: var(--primary);
+            /* Deep teal for contact page */
+            min-height: 70px;
+            box-sizing: border-box;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            min-height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .hamburger span {
+            background: var(--primary);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* --- MOBILE SIDEBAR --- */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #d4af37 0%, #c99d33 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+            padding-top: 5rem;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav a,
+        .mobile-nav button {
+            color: var(--primary);
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav button:hover {
+            background: rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* --- TOUCH-FRIENDLY BUTTONS & ELEMENTS --- */
+        button, a.cta-btn {
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+        }
+
+        .card {
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (hover: none) {
+            .card:active {
+                transform: translateY(-10px);
+            }
+
+            .nav-links a:hover::after,
+            .nav-links a.active::after {
+                width: 0;
+            }
+
+            .nav-links a:active::after {
+                width: 100%;
+            }
+        }
+
+        .cta-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(45deg, var(--accent), #e6c555);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        nav.scrolled .cta-btn {
+            background: linear-gradient(45deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(15, 76, 92, 0.3);
+        }
+
+        nav.scrolled .cta-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 5% 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #b0b8c1;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+
+        /* --- CONTACT PAGE SPECIFIC --- */
+        .page-header {
+            padding-top: 120px;
+            padding-bottom: 60px;
+            background: var(--primary);
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            margin-top: 0;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light);
+            transform: skewY(-3deg);
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .contact-info-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .contact-info-card h3 {
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-info-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 76, 92, 0.05);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1.2rem;
+            flex-shrink: 0;
+            color: var(--accent);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .info-item:hover .info-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .info-text h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-text p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .whatsapp-form-wrapper {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .whatsapp-form-header {
+            background: linear-gradient(135deg, #128C7E, #075E54);
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .whatsapp-form-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #25D366;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .whatsapp-form-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-form-header p {
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .whatsapp-form {
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--secondary);
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #25D366;
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            width: 100%;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .contact-container {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-info-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .menu-toggle {
+                display: none !important;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+                display: none;
+            }
+
+            .page-header {
+                padding-top: 80px;
+                padding-bottom: 60px;
+                min-height: 350px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 0.95rem;
+            }
+
+            .section-padding {
+                padding: 4rem 4%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding-top: 2rem;
+            }
+
+            .contact-info-card {
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+
+            .contact-info-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .contact-info-card p {
+                font-size: 0.95rem;
+            }
+
+            .whatsapp-form {
+                padding: 2rem;
+                border-radius: 12px;
+            }
+
+            .whatsapp-form h3 {
+                font-size: 1.2rem;
+            }
+
+            .whatsapp-form label {
+                font-size: 0.95rem;
+            }
+
+            .whatsapp-form input,
+            .whatsapp-form textarea,
+            .whatsapp-form select {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            .send-btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            footer {
+                padding: 3rem 4% 1rem;
+            }
+
+            .footer-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 2%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.2rem;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            .page-header {
+                padding-top: 70px;
+                padding-bottom: 50px;
+                min-height: 320px;
+            }
+
+            .page-header::after {
+                height: 80px;
+            }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .page-header p {
+                font-size: 0.8rem;
+            }
+
+            .section-padding {
+                padding: 2.5rem 3%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding-top: 1rem;
+            }
+
+            .contact-info-card {
+                padding: 1rem;
+                border-radius: 10px;
+                background: rgba(31, 78, 121, 0.08);
+            }
+
+            .contact-info-card h3 {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .contact-info-card p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .contact-info-card a {
+                font-size: 0.85rem;
+            }
+
+            .whatsapp-form {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .whatsapp-form h3 {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+
+            .whatsapp-form label {
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+                display: block;
+            }
+
+            .whatsapp-form input,
+            .whatsapp-form textarea,
+            .whatsapp-form select {
+                width: 100%;
+                padding: 0.8rem;
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+                border-radius: 6px;
+                border: 1px solid #d4af37;
+            }
+
+            .whatsapp-form textarea {
+                resize: vertical;
+                min-height: 100px;
+            }
+
+            .send-btn {
+                width: 100%;
+                padding: 1rem;
+                font-size: 0.9rem;
+                margin-top: 0.5rem;
+                border-radius: 6px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .copyright {
+                font-size: 0.75rem;
+            }
+
+            h1, h2, h3, h4 {
+                line-height: 1.2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="index.html" class="logo">Karim <span>Opticals</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#frames">Frames</a></li>
+            <li><a href="index.html#lenses">Lenses</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+        <a href="contact.html" class="cta-btn">Book Eye Test</a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION SIDEBAR -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html#home" onclick="closeMobileNav()">Home</a>
+        <a href="index.html#frames" onclick="closeMobileNav()">Frames</a>
+        <a href="index.html#lenses" onclick="closeMobileNav()">Lenses</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+        <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+        <a href="contact.html" style="background: rgba(0, 0, 0, 0.1); border-left: 4px solid var(--primary);" onclick="closeMobileNav()">
+            <i class="fas fa-calendar-alt"></i> Book Eye Test
+        </a>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <h1>Get In Touch</h1>
+            <p>We're here to help you see the world clearer. Send us a message or visit our store.</p>
+        </div>
+    </header>
+
+    <!-- CONTACT CONTAINER -->
+    <section class="contact-container">
+
+        <!-- Info Side -->
+        <div class="contact-info-card" data-aos="fade-right" data-aos-duration="1000">
+            <h3>Contact Information</h3>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-text">
+                    <h4>Visit Our Store</h4>
+                    <p>Raiwind Model Bazar, Main Market.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="info-text">
+                    <h4>Call Us</h4>
+                    <p>0332-5393212<br>042-35393212</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-text">
+                    <h4>Email</h4>
+                    <p>saleemmubashir354@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-clock"></i></div>
+                <div class="info-text">
+                    <h4>Working Hours</h4>
+                    <p>Mon - Sat: 10:00 AM - 9:00 PM<br>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Form Side -->
+        <div class="whatsapp-form-wrapper" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+            <div class="whatsapp-form-header">
+                <i class="fab fa-whatsapp"></i>
+                <h2>Chat on WhatsApp</h2>
+                <p>Send us a message directly for a swift response</p>
+            </div>
+            <form id="contactPageForm" class="whatsapp-form">
+                <div class="form-group">
+                    <label for="contactName">Full Name</label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactReason">Inquiry Type</label>
+                    <select id="contactReason" class="form-control" required>
+                        <option value="">Select a reason</option>
+                        <option value="Eye Test">Eye Test Appointment</option>
+                        <option value="Frames Consultation">Frames Consultation</option>
+                        <option value="Lens Upgrade">Lens Upgrade</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">Your Message</label>
+                    <textarea id="contactMessage" class="form-control"
+                        placeholder="How can we assist you today?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="sendBtn">
+                    Send Message <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Karim Opticals</h4>
+                <p>Premium vision care since 1994.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#frames">Frames</a></li>
+                    <li><a href="index.html#lenses">Lenses</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 Karim Opticals. All rights reserved.</p>
+    </footer>
+
+    <!-- scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        window.addEventListener('scroll', function () {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Mobile Navigation - Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        // Open mobile menu
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close mobile menu
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileNav);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!mobileNav.contains(e.target) && !hamburger.contains(e.target) && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+
+        // Close mobile menu on window resize to desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) {
+                closeMobileNav();
+            }
+        });
+
+        // WhatsApp Form Handler
+        const contactForm = document.getElementById('contactPageForm');
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value.trim();
+            const reason = document.getElementById('contactReason').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !reason) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Button animation effect before redirection
+            const btn = document.getElementById('sendBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = 'Connecting... <i class="fas fa-circle-notch fa-spin"></i>';
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                // Format WhatsApp message
+                let whatsappMessage = `*New Inquiry via Website*\n\n*Name:* ${name}\n*Reason:* ${reason}`;
+                if (message) {
+                    whatsappMessage += `\n*Message:* ${message}`;
+                }
+
+                // WhatsApp number (Pakistan format)
+                const whatsappNumber = '923004736613';
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                // Open WhatsApp
+                window.open(whatsappURL, '_blank');
+
+                // Reset button and form
+                btn.innerHTML = originalContent;
+                btn.style.opacity = '1';
+                contactForm.reset();
+            }, 800);
+        });
+    </script>
+</body>
+
+</html>

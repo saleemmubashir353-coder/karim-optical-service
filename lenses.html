@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Lenses | Karim Opticals</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper Carousel for Mobile -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* --- PREMIUM COLOR PALETTE --- */
+        :root {
+            --primary: #0f4c5c;
+            --secondary: #1b262c;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text-gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: var(--primary);
+            min-height: 70px;
+            box-sizing: border-box;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            min-height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .hamburger span {
+            background: var(--primary);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* --- MOBILE SIDEBAR --- */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+            padding-top: 5rem;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav a,
+        .mobile-nav button {
+            color: var(--white);
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--accent);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--white);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* --- TOUCH-FRIENDLY BUTTONS & ELEMENTS --- */
+        button, a.cta-btn {
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+        }
+
+        .card {
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (hover: none) {
+            .card:active {
+                transform: translateY(-10px);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            }
+
+            .nav-links a:hover::after {
+                width: 0;
+            }
+
+            .nav-links a:active::after {
+                width: 100%;
+            }
+        }
+
+        .cta-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(45deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(15, 76, 92, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 76, 92, 0.4);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a6b7e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+            position: relative;
+            margin-top: 80px;
+            padding-top: 60px;
+            padding-bottom: 80px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light);
+            transform: skewY(-3deg);
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* --- SECTIONS --- */
+        .section-padding {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* --- LENS BUILDER --- */
+        .builder-section {
+            background: var(--light);
+            padding: 6rem 5%;
+        }
+
+        .builder-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .builder-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .builder-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .feature-box {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.8rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .feature-item:hover {
+            border-color: var(--accent);
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-item.selected {
+            border-color: var(--primary);
+            background: rgba(15, 76, 92, 0.08);
+            box-shadow: 0 0 20px rgba(15, 76, 92, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .feature-item i {
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .feature-item label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin: 0;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .builder-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lens-preview {
+            width: 100%;
+            max-width: 350px;
+            height: 300px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 2rem;
+            border: 2px solid #e0e0e0;
+        }
+
+        .lens-visual {
+            font-size: 120px;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .preview-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .preview-details h3 {
+            margin-bottom: 1rem;
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .preview-value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .create-btn {
+            margin-top: 2rem;
+            width: 100%;
+            padding: 1.1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(15, 76, 92, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(15, 76, 92, 0.4);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 5% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #b0b8c1;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                display: none;
+            }
+
+            .cta-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+                display: none;
+            }
+
+            .hero {
+                margin-top: 70px;
+                height: 50vh;
+                padding-top: 40px;
+                padding-bottom: 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .section-padding {
+                padding: 4rem 4%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .card-img {
+                height: 180px;
+            }
+
+            .builder-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .builder-form {
+                padding: 1.5rem;
+            }
+
+            .builder-preview {
+                padding: 0;
+            }
+
+            .lens-preview {
+                height: 220px;
+            }
+
+            .lens-visual {
+                font-size: 80px;
+            }
+
+            .feature-box {
+                flex-direction: column;
+            }
+
+            .feature-item {
+                min-width: 100%;
+                padding: 1rem;
+            }
+
+            .create-btn {
+                padding: 0.9rem 1.5rem;
+            }
+
+            footer {
+                padding: 3rem 4% 1rem;
+            }
+
+            .footer-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 2%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 60px;
+                height: 45vh;
+                padding-top: 30px;
+                padding-bottom: 50px;
+            }
+
+            .hero::after {
+                height: 80px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero-content p {
+                font-size: 0.8rem;
+            }
+
+            .section-padding {
+                padding: 2.5rem 3%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header .line {
+                width: 40px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card-img {
+                height: 150px;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .card-content h3 {
+                font-size: 1rem;
+            }
+
+            .price {
+                font-size: 0.9rem;
+            }
+
+            .builder-form {
+                padding: 1rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group select,
+            .form-group input {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .lens-preview {
+                height: 180px;
+            }
+
+            .lens-visual {
+                font-size: 60px;
+            }
+
+            .feature-box {
+                gap: 0.8rem;
+            }
+
+            .feature-item {
+                padding: 0.8rem;
+                min-width: 100%;
+            }
+
+            .feature-item i {
+                font-size: 1.4rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .feature-item label {
+                font-size: 0.75rem;
+            }
+
+            .preview-details {
+                padding: 1.5rem;
+            }
+
+            .preview-item {
+                padding: 0.6rem 0;
+            }
+
+            .create-btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.9rem;
+                margin-top: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="index.html" class="logo">Karim <span>Opticals</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="frames.html">Frames</a></li>
+            <li><a href="lenses.html">Lenses</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+        <a href="contact.html" class="cta-btn">Book Eye Test</a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION SIDEBAR -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" onclick="closeMobileNav()">Home</a>
+        <a href="frames.html" onclick="closeMobileNav()">Frames</a>
+        <a href="lenses.html" onclick="closeMobileNav()">Lenses</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+        <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+        <a href="contact.html" style="background: rgba(212, 175, 55, 0.2); border-left: 4px solid var(--accent);" onclick="closeMobileNav()">
+            <i class="fas fa-calendar-alt"></i> Book Eye Test
+        </a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <h1>Premium <span style="color: var(--accent);">Lens Technology</span></h1>
+            <p>Choose from our collection or create your own custom lenses</p>
+        </div>
+    </section>
+
+    <!-- EXISTING LENSES COLLECTION -->
+    <section class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Our Collection</h2>
+            <div class="line"></div>
+            <p style="color: var(--text-gray); margin-top: 10px;">High-quality optics for every need</p>
+        </div>
+
+        <div class="grid-container">
+            <!-- Lens 1 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <img src="unnamed.jpg"
+                    alt="Anti-Glare Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Anti-Glare Lens</h3>
+                    <p>Reduces reflections for clearer vision.</p>
+                    <span class="price">$80.00</span>
+                </div>
+            </div>
+            <!-- Lens 2 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Blue Light Filter" class="card-img">
+                <div class="card-content">
+                    <h3>Blue Light Filter</h3>
+                    <p>Protects eyes during screen time.</p>
+                    <span class="price">$95.00</span>
+                </div>
+            </div>
+            <!-- Lens 3 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <img src="polarized-lens.jpg.webp"
+                    alt="Polarized Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Polarized Lens</h3>
+                    <p>Ideal for outdoor glare and driving.</p>
+                    <span class="price">$110.00</span>
+                </div>
+            </div>
+            <!-- Lens 4 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Progressive Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Progressive Lens</h3>
+                    <p>Smooth transition between distances.</p>
+                    <span class="price">$130.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LENS BUILDER SECTION -->
+    <section class="builder-section">
+        <div class="builder-container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Create Your Own Lens</h2>
+                <div class="line"></div>
+                <p style="color: var(--text-gray); margin-top: 10px;">Customize lenses for your specific vision needs</p>
+            </div>
+
+            <div class="builder-wrapper" data-aos="fade-up" data-aos-delay="100">
+                <!-- FORM SECTION -->
+                <div class="builder-form">
+                    <form id="lensBuilderForm">
+                        <!-- Lens Name -->
+                        <div class="form-group">
+                            <label for="lensName">Lens Name</label>
+                            <input type="text" id="lensName" placeholder="e.g., My Custom Vision Lens" required>
+                        </div>
+
+                        <!-- Lens Type -->
+                        <div class="form-group">
+                            <label for="lensType">Lens Type</label>
+                            <select id="lensType" required>
+                                <option value="single">Single Vision</option>
+                                <option value="progressive">Progressive</option>
+                                <option value="bifocal">Bifocal</option>
+                                <option value="trifocal">Trifocal</option>
+                            </select>
+                        </div>
+
+                        <!-- Lens Material -->
+                        <div class="form-group">
+                            <label for="material">Material</label>
+                            <select id="material" required>
+                                <option value="plastic">Standard Plastic</option>
+                                <option value="polycarbonate">Polycarbonate (Impact Resistant)</option>
+                                <option value="trivex">Trivex (Lightweight)</option>
+                                <option value="glass">Premium Glass</option>
+                            </select>
+                        </div>
+
+                        <!-- Lens Features -->
+                        <div class="form-group">
+                            <label>Special Features</label>
+                            <div class="feature-box">
+                                <div class="feature-item" data-feature="antiglare">
+                                    <i class="fas fa-eye"></i>
+                                    <label>Anti-Glare</label>
+                                    <input type="checkbox" name="features" value="antiglare" hidden>
+                                </div>
+                                <div class="feature-item" data-feature="bluelight">
+                                    <i class="fas fa-laptop"></i>
+                                    <label>Blue Light</label>
+                                    <input type="checkbox" name="features" value="bluelight" hidden>
+                                </div>
+                                <div class="feature-item" data-feature="polarized">
+                                    <i class="fas fa-sun"></i>
+                                    <label>Polarized</label>
+                                    <input type="checkbox" name="features" value="polarized" hidden>
+                                </div>
+                                <div class="feature-item" data-feature="photochromic">
+                                    <i class="fas fa-cloud"></i>
+                                    <label>Photochromic</label>
+                                    <input type="checkbox" name="features" value="photochromic" hidden>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lens Index -->
+                        <div class="form-group">
+                            <label for="index">Lens Index (Thickness)</label>
+                            <select id="index" required>
+                                <option value="1.5">1.5 (Standard)</option>
+                                <option value="1.6">1.6 (Thinner)</option>
+                                <option value="1.67">1.67 (Very Thin)</option>
+                                <option value="1.74">1.74 (Ultra Thin)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="create-btn">Add to Cart</button>
+                    </form>
+                </div>
+
+                <!-- PREVIEW SECTION -->
+                <div class="builder-preview">
+                    <div class="lens-preview">
+                        <div class="lens-visual" id="lensVisual">👁️‍🗨️</div>
+                    </div>
+
+                    <div class="preview-details">
+                        <h3>Your Lens Summary</h3>
+                        <div class="preview-item">
+                            <span class="preview-label">Lens Name:</span>
+                            <span class="preview-value" id="previewName">My Custom Vision Lens</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Type:</span>
+                            <span class="preview-value" id="previewType">Single Vision</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Material:</span>
+                            <span class="preview-value" id="previewMaterial">Standard Plastic</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Features:</span>
+                            <span class="preview-value" id="previewFeatures">None</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Index:</span>
+                            <span class="preview-value" id="previewIndex">1.5</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Estimated Price:</span>
+                            <span class="preview-value" id="previewPrice">$80.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Karim Opticals</h4>
+                <p>Premium vision care since 1994.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="frames.html">Frames</a></li>
+                    <li><a href="lenses.html">Lenses</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <p class="copyright">&copy; 2026 Karim Opticals. All rights reserved.</p>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Swiper Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Chatbot Script -->
+    <script src="chatbot.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Navigation - Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        // Open mobile menu
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close mobile menu
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileNav);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!mobileNav.contains(e.target) && !hamburger.contains(e.target) && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+
+        // Close mobile menu on window resize to desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) {
+                closeMobileNav();
+            }
+        });
+
+        // Lens Builder Logic
+        const form = document.getElementById('lensBuilderForm');
+        const lensName = document.getElementById('lensName');
+        const lensType = document.getElementById('lensType');
+        const material = document.getElementById('material');
+        const lensIndex = document.getElementById('index');
+        const featureItems = document.querySelectorAll('.feature-item');
+
+        // Feature selection
+        featureItems.forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('selected');
+                updatePreview();
+            });
+        });
+
+        // Update preview on input changes
+        [lensName, lensType, material, lensIndex].forEach(input => {
+            input.addEventListener('change', updatePreview);
+            if (input.type === 'text') {
+                input.addEventListener('input', updatePreview);
+            }
+        });
+
+        // Type display names
+        const typeNames = {
+            'single': 'Single Vision',
+            'progressive': 'Progressive',
+            'bifocal': 'Bifocal',
+            'trifocal': 'Trifocal'
+        };
+
+        // Material display names
+        const materialNames = {
+            'plastic': 'Standard Plastic',
+            'polycarbonate': 'Polycarbonate',
+            'trivex': 'Trivex',
+            'glass': 'Premium Glass'
+        };
+
+        // Feature display names
+        const featureNames = {
+            'antiglare': 'Anti-Glare',
+            'bluelight': 'Blue Light Filter',
+            'polarized': 'Polarized',
+            'photochromic': 'Photochromic'
+        };
+
+        // Index display names
+        const indexNames = {
+            '1.5': '1.5 (Standard)',
+            '1.6': '1.6 (Thinner)',
+            '1.67': '1.67 (Very Thin)',
+            '1.74': '1.74 (Ultra Thin)'
+        };
+
+        // Base price calculation
+        function calculatePrice() {
+            let basePrice = 80;
+            
+            const typePrices = {
+                'single': 80,
+                'progressive': 130,
+                'bifocal': 110,
+                'trifocal': 140
+            };
+
+            const materialPrices = {
+                'plastic': 0,
+                'polycarbonate': 20,
+                'trivex': 25,
+                'glass': 40
+            };
+
+            const indexPrices = {
+                '1.5': 0,
+                '1.6': 15,
+                '1.67': 30,
+                '1.74': 50
+            };
+
+            const featurePrices = {
+                'antiglare': 15,
+                'bluelight': 20,
+                'polarized': 25,
+                'photochromic': 35
+            };
+
+            basePrice = typePrices[lensType.value] || 80;
+            basePrice += materialPrices[material.value] || 0;
+            basePrice += indexPrices[lensIndex.value] || 0;
+
+            let selectedFeatures = 0;
+            featureItems.forEach(item => {
+                if (item.classList.contains('selected')) {
+                    const feature = item.dataset.feature;
+                    basePrice += featurePrices[feature] || 0;
+                    selectedFeatures++;
+                }
+            });
+
+            return basePrice;
+        }
+
+        function updatePreview() {
+            // Update visual
+            const selectedFeatureCount = document.querySelectorAll('.feature-item.selected').length;
+            const emoji = selectedFeatureCount > 0 ? '👓✨' : '👓';
+            document.getElementById('lensVisual').textContent = emoji;
+
+            // Update preview details
+            document.getElementById('previewName').textContent = lensName.value || 'My Custom Vision Lens';
+            document.getElementById('previewType').textContent = typeNames[lensType.value];
+            document.getElementById('previewMaterial').textContent = materialNames[material.value];
+            document.getElementById('previewIndex').textContent = indexNames[lensIndex.value];
+
+            // Update features
+            let selectedFeatures = [];
+            featureItems.forEach(item => {
+                if (item.classList.contains('selected')) {
+                    selectedFeatures.push(featureNames[item.dataset.feature]);
+                }
+            });
+
+            document.getElementById('previewFeatures').textContent = selectedFeatures.length > 0 ? selectedFeatures.join(', ') : 'None';
+            document.getElementById('previewPrice').textContent = '$' + calculatePrice().toFixed(2);
+        }
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('lensName').value;
+            alert(`✅ Lens "${name}" added to cart!\n\nYour custom lens will be crafted with precision. Proceed to checkout to complete your order.`);
+            form.reset();
+            featureItems.forEach(item => item.classList.remove('selected'));
+            updatePreview();
+        });
+
+        // Initial preview
+        updatePreview();
+    </script>
+
+</body>
+
+</html>

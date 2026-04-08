@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim Opticals | Premium Vision Care</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper Carousel for Mobile -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* --- PREMIUM COLOR PALETTE --- */
+        :root {
+            --primary: #0f4c5c;
+            /* Deep Teal - Trust & Professional */
+            --secondary: #1b262c;
+            /* Dark Charcoal */
+            --accent: #d4af37;
+            /* Champagne Gold - Luxury */
+            --light: #f8f9fa;
+            /* Off White */
+            --white: #ffffff;
+            --text-gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+            min-height: 70px;
+            box-sizing: border-box;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            min-height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .hamburger span {
+            background: var(--primary);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* --- MOBILE SIDEBAR --- */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+            padding-top: 5rem;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav a,
+        .mobile-nav button {
+            color: var(--white);
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--accent);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--white);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .cta-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(45deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(15, 76, 92, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 76, 92, 0.4);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 76, 92, 0.85), rgba(27, 38, 44, 0.8)),
+                url('https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--white), transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: var(--transition);
+            background: transparent;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* --- TOUCH-FRIENDLY BUTTONS & ELEMENTS --- */
+        button, a.cta-btn, a.hero-btn {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.7rem 1.8rem;
+            touch-action: manipulation;
+        }
+
+        .card {
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (hover: none) {
+            .card:active {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            }
+
+            .nav-links a:hover::after {
+                width: 0;
+            }
+
+            .nav-links a:active::after {
+                width: 100%;
+            }
+        }
+
+        /* --- SMOOTH ANIMATIONS --- */
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        [data-aos].aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-padding {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* --- LENS TECHNOLOGY SECTION --- */
+        .tech-section {
+            background-color: var(--light);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .tech-img {
+            flex: 1 1 500px;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            background-color: #f8f9fa;
+            background-attachment: scroll;
+        }
+
+        .tech-text {
+            flex: 1 1 500px;
+            padding: 4rem;
+        }
+
+        .tech-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .feature-list i {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- SWIPER CAROUSEL --- */
+        .swiper {
+            width: 100%;
+            padding-bottom: 1rem;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+        }
+
+        .swiper-pagination {
+            bottom: -5px !important;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--accent) !important;
+            opacity: 0.7 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            opacity: 1 !important;
+            width: 30px !important;
+            border-radius: 10px !important;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--accent) !important;
+            width: 40px !important;
+            height: 40px !important;
+            background: rgba(212, 175, 55, 0.1) !important;
+            border-radius: 50%;
+            top: 50% !important;
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 1.2rem !important;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: var(--accent) !important;
+            color: var(--white) !important;
+        }
+
+        /* --- CONTACT / FOOTER --- */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 5% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #b0b8c1;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .section-padding {
+                padding: 4rem 4%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .card-img {
+                height: 200px;
+            }
+
+            .tech-section {
+                flex-direction: column;
+            }
+
+            .tech-img {
+                height: 250px;
+                flex: 1 1 100%;
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+            .tech-text {
+                flex: 1 1 100%;
+                padding: 2rem 0;
+            }
+
+            .tech-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .feature-list li {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+
+            footer {
+                padding: 3rem 4% 1rem;
+            }
+
+            .footer-grid {
+                gap: 1.5rem;
+            }
+
+            .footer-col h4 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 2%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: 60vh;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+                line-height: 1.1;
+            }
+
+            .hero-content p {
+                font-size: 0.85rem;
+            }
+
+            .hero-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .section-padding {
+                padding: 2.5rem 3%;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header .line {
+                width: 40px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .card-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .card-content p {
+                font-size: 0.85rem;
+            }
+
+            .price {
+                font-size: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            h1, h2, h3, h4 {
+                line-height: 1.2;
+            }
+
+            .tech-text {
+                padding: 1.5rem 0;
+            }
+
+            .tech-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .tech-img {
+                min-height: 200px;
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-color: #f8f9fa;
+            }
+
+            .section-header p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#" class="logo">Karim <span>Opticals</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="frames.html">Frames</a></li>
+            <li><a href="lenses.html">Lenses</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+        <a href="contact.html" class="cta-btn">Book Eye Test</a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION SIDEBAR -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#home" onclick="closeMobileNav()">Home</a>
+        <a href="frames.html" onclick="closeMobileNav()">Frames</a>
+        <a href="lenses.html" onclick="closeMobileNav()">Lenses</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+        <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+        <a href="contact.html" style="background: rgba(212, 175, 55, 0.2); border-left: 4px solid var(--accent);" onclick="closeMobileNav()">
+            <i class="fas fa-calendar-alt"></i> Book Eye Test
+        </a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500" data-aos-easing="ease-out-cubic">
+            <h1>Clarity Meets <br> <span style="color: var(--accent);">Luxury</span></h1>
+            <p>Premium eyewear, advanced lens technology, and expert eye care tailored just for you.</p>
+            <button class="hero-btn" onclick="document.getElementById('frames').scrollIntoView()">View
+                Collection</button>
+        </div>
+    </section>
+
+    <!-- FRAMES COLLECTION -->
+    <section class="section-padding" id="frames">
+        <div class="section-header" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <h2>Designer Frames</h2>
+            <div class="line"></div>
+            <p style="color: var(--text-gray); margin-top: 10px;">Handpicked styles for every face shape</p>
+        </div>
+
+        <div class="grid-container">
+            <!-- Frame 1 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Gold Frame" class="card-img">
+                <div class="card-content">
+                    <h3>The Royal Gold</h3>
+                    <p>Lightweight titanium with gold plating.</p>
+                    <span class="price">$150.00</span>
+                </div>
+            </div>
+            <!-- Frame 2 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Tortoise Frame" class="card-img">
+                <div class="card-content">
+                    <h3>Classic Tortoise</h3>
+                    <p>Acetate frame with vintage appeal.</p>
+                    <span class="price">$120.00</span>
+                </div>
+            </div>
+            <!-- Frame 3 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="600">
+                <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Modern Black" class="card-img">
+                <div class="card-content">
+                    <h3>Modern Matte</h3>
+                    <p>Sleek black finish for daily wear.</p>
+                    <span class="price">$135.00</span>
+                </div>
+            </div>
+            <!-- Frame 4 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="700">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Silver Aviator" class="card-img">
+                <div class="card-content">
+                    <h3>Silver Aviator</h3>
+                    <p>Timeless aviator design with polished silver.</p>
+                    <span class="price">$140.00</span>
+                </div>
+            </div>
+            <!-- Frame 5 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="800">
+                <img src="silver.webp"
+                    alt="Classic Round" class="card-img">
+                <div class="card-content">
+                    <h3>Classic Round</h3>
+                    <p>Retro round frames for a vintage look.</p>
+                    <span class="price">$125.00</span>
+                </div>
+            </div>
+            <!-- Frame 6 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="900">
+                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Bold Square" class="card-img">
+                <div class="card-content">
+                    <h3>Bold Square</h3>
+                    <p>Statement square design with bold colors.</p>
+                    <span class="price">$160.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LENS TECHNOLOGY SECTION -->
+    <section class="tech-section" id="lenses">
+        <div class="tech-img" data-aos="fade-right" data-aos-duration="1400" data-aos-delay="300"></div>
+        <div class="tech-text" data-aos="fade-left" data-aos-duration="1400" data-aos-delay="500">
+            <h2>Precision Lens Technology</h2>
+            <p>Our lenses are crafted using state‑of‑the‑art materials to provide unmatched clarity and comfort.</p>
+            <ul class="feature-list">
+                <li><i class="fa-solid fa-check"></i>Blue light protection</li>
+                <li><i class="fa-solid fa-check"></i>Anti‑glare coating</li>
+                <li><i class="fa-solid fa-check"></i>Ultra‑light weight</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- LENSES COLLECTION -->
+    <section class="section-padding" id="lenses">
+        <div class="section-header" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <h2>Premium Lenses</h2>
+            <div class="line"></div>
+            <p style="color: var(--text-gray); margin-top: 10px;">High‑quality optics for every need</p>
+        </div>
+        <div class="grid-container">
+            <!-- Lens 1 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <img src="unnamed.jpg" alt="Anti‑Glare Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Anti‑Glare Lens</h3>
+                    <p>Reduces reflections for clearer vision.</p>
+                    <span class="price">$80.00</span>
+                </div>
+            </div>
+            <!-- Lens 2 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Blue Light Filter" class="card-img">
+                <div class="card-content">
+                    <h3>Blue Light Filter</h3>
+                    <p>Protects eyes during screen time.</p>
+                    <span class="price">$95.00</span>
+                </div>
+            </div>
+            <!-- Lens 3 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="600">
+                <img src="polarized-lens.jpg.webp" alt="Polarized Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Polarized Lens</h3>
+                    <p>Ideal for outdoor glare and driving.</p>
+                    <span class="price">$110.00</span>
+                </div>
+            </div>
+            <!-- Lens 4 -->
+            <!-- <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1596461404969-0b6bc1f6feba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Progressive Lens" class="card-img">
+                <div class="card-content">
+                    <h3>Progressive Lens</h3>
+                    <p>Smooth transition between distances.</p>
+                    <span class="price">$130.00</span>
+                </div> -->
+        </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Karim Opticals</h4>
+                <p>Premium vision care since 1994.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="frames.html">Frames</a></li>
+                    <li><a href="lenses.html">Lenses</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <p class="copyright">&copy; 2026 Karim Opticals. All rights reserved.</p>
+    </footer>
+
+    <!-- scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,        // Animation duration (slower)
+            easing: 'ease-out',    // Smoother easing
+            offset: 200,           // Trigger animation when element is 200px from viewport
+            delay: 100,            // Base delay for all animations
+            once: true,            // Animation happens only once
+            mirror: false          // Don't animate on scroll up
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Mobile Navigation - Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        // Open mobile menu
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close mobile menu
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileNav);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!mobileNav.contains(e.target) && !hamburger.contains(e.target) && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+
+        // Close mobile menu on window resize to desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) {
+                closeMobileNav();
+            }
+        });
+
+        // Touch-friendly improvements
+        if ('ontouchstart' in window) {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.cursor = 'pointer';
+            });
+        }
+
+        // Smooth scroll for buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offset = 80; // navbar height
+                        const top = target.offsetTop - offset;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim Opticals | Reviews</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper Carousel for Mobile -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary: #0f4c5c;
+            --secondary: #1b262c;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text-gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.35s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: var(--primary);
+            min-height: 70px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links.mobile-active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            right: 5%;
+            background: rgba(255,255,255,0.98);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            gap: 1rem;
+            z-index: 999;
+        }
+
+        .nav-links.mobile-active a {
+            color: var(--secondary);
+        }
+
+        nav.scrolled .logo { color: var(--primary); }
+        nav.scrolled .nav-links a { color: var(--secondary); }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            min-height: 70px;
+        }
+
+        .cta-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(45deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(15,76,92,0.3);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15,76,92,0.4);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .hamburger span {
+            background: var(--primary);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* --- MOBILE SIDEBAR --- */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+            padding-top: 5rem;
+        }
+
+        .mobile-nav.active { left: 0; }
+
+        .mobile-nav a,
+        .mobile-nav button {
+            color: var(--white);
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav button:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--accent);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--white);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* --- TOUCH-FRIENDLY BUTTONS & ELEMENTS --- */
+        button, a.cta-btn {
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .review-card {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @media (hover: none) {
+            .review-card:active {
+                transform: scale(0.98);
+            }
+
+            .nav-links a:hover::after,
+            .nav-links a.active::after {
+                width: 0;
+            }
+
+            .nav-links a:active::after {
+                width: 100%;
+            }
+        }
+
+        .hero {
+            height: 60vh;
+            min-height: 450px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a6b7e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+            position: relative;
+            margin-top: 80px;
+            padding-top: 60px;
+            padding-bottom: 80px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--white);
+            transform: skewY(-3deg);
+            z-index: 1;
+        }
+
+        .hero::before {
+            display: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            margin-top: 2rem;
+            padding: 0.9rem 2.2rem;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: var(--transition);
+            background: transparent;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+
+        .hero-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .section-padding { 
+            padding: 6rem 5%; 
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .rating i { color: var(--accent); }
+
+        .review-form {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: var(--shadow);
+        }
+
+        .review-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .review-form input,
+        .review-form textarea,
+        .review-form select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--secondary);
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .review-form input:focus,
+        .review-form textarea:focus,
+        .review-form select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .star-group {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 6px;
+        }
+
+        .star-group input {
+            display: none;
+        }
+
+        .star-group label {
+            font-size: 1.4rem;
+            color: rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star-group input:checked ~ label,
+        .star-group label:hover,
+        .star-group label:hover ~ label {
+            color: var(--accent);
+        }
+
+        .submit-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), #1a6b7e);
+            color: var(--white);
+            padding: 1.1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(15, 76, 92, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(15, 76, 92, 0.4);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            nav { 
+                padding: 1rem 3%; 
+            }
+
+            .hamburger {
+                display: flex;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .menu-toggle { 
+                display: none !important;
+            }
+
+            .nav-links { 
+                display: none;
+            }
+
+            .cta-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+                display: none;
+            }
+
+            .hero {
+                padding-top: 40px;
+                padding-bottom: 60px;
+                min-height: 350px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .content-grid { 
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-padding { 
+                padding: 4rem 4%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .card-content {
+                padding: 1.2rem;
+            }
+
+            .card-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .review-form {
+                padding: 1.5rem;
+            }
+
+            .submit-btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            footer {
+                padding: 3rem 4% 1rem;
+            }
+
+            .footer-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 2%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.2rem;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 30px;
+                padding-bottom: 50px;
+                min-height: 320px;
+            }
+
+            .hero::after {
+                height: 80px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.6rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-content p {
+                font-size: 0.8rem;
+            }
+
+            .section-padding {
+                padding: 2.5rem 3%;
+                position: relative;
+                z-index: 5;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header .line {
+                width: 40px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card-img {
+                height: 150px;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .card-content h3 {
+                font-size: 1rem;
+            }
+
+            .rating {
+                font-size: 0.9rem;
+            }
+
+            .card-content p {
+                font-size: 0.85rem;
+            }
+
+            .review-form {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .review-form label {
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .review-form input,
+            .review-form textarea,
+            .review-form select {
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .star-group label {
+                font-size: 1.2rem;
+                gap: 4px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 0.9rem;
+                font-size: 0.9rem;
+                margin-top: 0.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .copyright {
+                font-size: 0.75rem;
+            }
+
+            h1, h2, h3, h4 {
+                line-height: 1.2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo">Karim <span>Opticals</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#frames">Frames</a></li>
+            <li><a href="index.html#lenses">Lenses</a></li>
+            <li><a href="reviews.html" class="active">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a href="index.html#contact" class="cta-btn">Book Eye Test</a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION SIDEBAR -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" onclick="closeMobileNav()">Home</a>
+        <a href="index.html#frames" onclick="closeMobileNav()">Frames</a>
+        <a href="index.html#lenses" onclick="closeMobileNav()">Lenses</a>
+        <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+        <a href="index.html#contact" onclick="closeMobileNav()">Contact</a>
+        <a href="index.html#contact" style="background: rgba(255,255,255,0.1); border-left: 4px solid var(--accent);" onclick="closeMobileNav()">
+            <i class="fas fa-calendar-alt"></i> Book Eye Test
+        </a>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 style="color: #ffffff;">Customer Reviews</h1>
+            <p>See what our clients say and add your own review.</p>
+            <button class="hero-btn" onclick="document.getElementById('reviewsSection').scrollIntoView({ behavior: 'smooth' })">Write a Review</button>
+        </div>
+    </section>
+
+    <section class="section-padding" id="reviewsSection" data-aos="fade-up">
+        <div class="section-header">
+            <h2>What People Are Saying</h2>
+            <div class="line"></div>
+            <p style="color: var(--text-gray); margin-top: 10px;">Your feedback helps us improve every day.</p>
+        </div>
+
+        <div class="content-grid">
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="card" id="reviewsList">
+                    <div class="card-content">
+                        <h3>What customers are saying</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 1.5rem;">Your review will appear below once submitted.</p>
+                        <!-- Reviews will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="200">
+                <div class="review-form" id="reviewFormWrapper">
+                    <h3 style="margin-bottom: 1.2rem;">Leave a Review</h3>
+                    <form id="reviewForm">
+                        <label for="name">Your Name</label>
+                        <input id="name" name="name" type="text" placeholder="e.g. Sara Karim" required>
+
+                        <label>Rating</label>
+                        <div class="star-group">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1" checked>
+                            <label for="star1"><i class="fa-solid fa-star"></i></label>
+                        </div>
+
+                        <label for="message">Your Review</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us what you loved…" required></textarea>
+
+                        <button class="submit-btn" type="submit">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 2rem 5%; text-align: center; background: rgba(15, 76, 92, 0.05);">
+        <p style="color: var(--text-gray);">&copy; 2026 Karim Opticals. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        const reviewsKey = 'karimOpticalsReviews';
+        const reviewsList = document.getElementById('reviewsList');
+        const reviewForm = document.getElementById('reviewForm');
+
+        const defaultReviews = [
+            { name: 'Amina R.', rating: 5, message: 'Great service and fast delivery! The glasses fit perfectly.', createdAt: Date.now() - 86400000 },
+            { name: 'Hassan K.', rating: 4, message: 'Loved the quality. Staff were very helpful with the lens selection.', createdAt: Date.now() - 172800000 },
+            { name: 'Zara N.', rating: 5, message: 'The frames look amazing and are super comfortable!', createdAt: Date.now() - 259200000 },
+            { name: 'Bilal S.', rating: 4, message: 'Really impressed with the eye exam experience. Will return again.', createdAt: Date.now() - 345600000 }
+        ];
+
+        function getStoredReviews() {
+            try {
+                const raw = localStorage.getItem(reviewsKey);
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function ensureDefaultReviews() {
+            const stored = getStoredReviews();
+            if (!stored || stored.length === 0) {
+                saveReviews(defaultReviews);
+            }
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem(reviewsKey, JSON.stringify(reviews));
+        }
+
+        function createReviewCard(review) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'card';
+            wrapper.style.marginBottom = '1rem';
+
+            const content = document.createElement('div');
+            content.className = 'card-content';
+
+            const header = document.createElement('div');
+            header.className = 'rating';
+            header.innerHTML = Array.from({ length: 5 }, (_, i) => {
+                const gold = i < review.rating ? 'fas' : 'far';
+                return `<i class="${gold} fa-star"></i>`;
+            }).join('');
+
+            const name = document.createElement('h3');
+            name.textContent = review.name;
+
+            const message = document.createElement('p');
+            message.textContent = review.message;
+
+            content.appendChild(header);
+            content.appendChild(name);
+            content.appendChild(message);
+            wrapper.appendChild(content);
+
+            return wrapper;
+        }
+
+        function renderReviews() {
+            const reviews = getStoredReviews();
+            const container = document.createElement('div');
+            container.style.marginTop = '1rem';
+
+            if (reviews.length === 0) {
+                const empty = document.createElement('p');
+                empty.style.color = 'var(--text-gray)';
+                empty.textContent = 'No reviews yet. Be the first to share your experience!';
+                container.appendChild(empty);
+            } else {
+                reviews.slice().reverse().forEach(review => {
+                    container.appendChild(createReviewCard(review));
+                });
+            }
+
+            const existing = reviewsList.querySelector('.review-items');
+            if (existing) {
+                existing.replaceWith(container);
+            } else {
+                container.className = 'review-items';
+                reviewsList.appendChild(container);
+            }
+        }
+
+        reviewForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const form = event.target;
+
+            const name = form.name.value.trim();
+            const rating = Number(form.rating.value);
+            const message = form.message.value.trim();
+
+            if (!name || !message || rating < 1) return;
+
+            const reviews = getStoredReviews();
+            reviews.push({ name, rating, message, createdAt: Date.now() });
+            saveReviews(reviews);
+
+            form.reset();
+            document.getElementById('star1').checked = true;
+            renderReviews();
+        });
+
+        ensureDefaultReviews();
+        renderReviews();
+
+        AOS.init({
+            duration: 900,
+            easing: 'ease-in-out',
+            once: true,
+        });
+
+        // Mobile Navigation - Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        // Open mobile menu
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close mobile menu
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileNav);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!mobileNav.contains(e.target) && !hamburger.contains(e.target) && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+
+        // Close mobile menu on window resize to desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) {
+                closeMobileNav();
+            }
+        });
+
+        window.addEventListener('scroll', function () {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
